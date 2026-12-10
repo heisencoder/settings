@@ -354,11 +354,11 @@ hl.config({
         kb_variant = "",
         kb_model   = "",
         -- kb_options = "",
-        -- Caps Lock is another Escape (from ~/settings/Xmodmap).
+        -- Caps Lock is another Escape.
         kb_options = "caps:escape",
         kb_rules   = "",
 
-        -- Same as `xset r rate 300 30` in ~/settings/fix.
+        -- Keyboard repeat: 300 ms delay, then 30 per second.
         repeat_delay = 300,
         repeat_rate  = 30,
 
@@ -368,7 +368,7 @@ hl.config({
 
         sensitivity = 0, -- -1.0 - 1.0, 0 means no modification.
 
-        -- Double mouse-wheel speed (replaces ~/settings/imwheelrc).
+        -- Double mouse-wheel speed.
         scroll_factor = 2.0,
 
         touchpad = {

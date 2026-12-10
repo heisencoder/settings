@@ -10,9 +10,6 @@ set softtabstop=2
 " Make Vim behave like Windows, with Ctrl-C for copy, Ctrl-V for paste, etc.
 " source $VIMRUNTIME/mswin.vim
 
-" Keep contents copied to clipboard after vim exits:
-autocmd VimLeave * call system("xsel -ib", getreg('+'))
-
 "
 " Fix PageUp/Dn
 map <PageDown> :set scroll=0<CR>:set scroll^=2<CR>:set scroll-=1<CR><C-D>:set scroll=0<CR>

@@ -1,31 +1,23 @@
-#/bin/bash
+#!/bin/bash
 # This script will setup a new home directory to point to ~/settings for overridden settings files
 
 # The location of this repository.  Should be placed in ~/settings
 SETTINGS=settings
 
-# These files will be copied to ~ with a period prepended
+# These files will be linked to ~ with a period prepended
 CONFIG_FILES='
-  Xmodmap
-  Xresources
   bashrc
-  i3status.conf
-  imwheelrc
   inputrc
   profile
   tmux.conf
   vimrc
-  xsession
 '
 
 # These directories will be linked to ~/.config
 CONFIG_DIRS='
   alacritty
-  dunst
   fuzzel
   hypr
-  i3
-  leftwm
   mako
   sway
   terminator
@@ -44,6 +36,19 @@ CLAUDE_FILES='
 '
 
 cd ~
+mkdir -p ~/.config ~/bin ~/.claude
+
+# Remove links left behind by files that have since been removed from this repository
+for f in .[!.]* .config/* bin/* .claude/*; do
+  if [ -L "$f" ] && [ ! -e "$f" ]; then
+    case "$(readlink "$f")" in
+      $SETTINGS/*|../$SETTINGS/*|$HOME/$SETTINGS/*)
+        echo "Removing stale link $f"
+        rm "$f"
+        ;;
+    esac
+  fi
+done
 
 for f in $CONFIG_FILES; do
   if [ ! -e .$f ]; then
@@ -66,7 +71,6 @@ for d in $CONFIG_DIRS; do
 done
 
 cd ~
-mkdir -p ~/bin
 
 for f in $BIN_FILES; do
   if [ ! -e bin/$f ]; then
@@ -76,8 +80,6 @@ for f in $BIN_FILES; do
     echo "File bin/$f already exists"
   fi
 done
-
-mkdir -p ~/.claude
 
 for f in $CLAUDE_FILES; do
   if [ ! -e .claude/$f ]; then
