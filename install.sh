@@ -38,6 +38,11 @@ BIN_FILES='
   vv
 '
 
+# These files will be linked to ~/.claude
+CLAUDE_FILES='
+  CLAUDE.md
+'
+
 cd ~
 
 for f in $CONFIG_FILES; do
@@ -69,5 +74,16 @@ for f in $BIN_FILES; do
     ln -s ~/$SETTINGS/bin/$f bin/$f
   else
     echo "File bin/$f already exists"
+  fi
+done
+
+mkdir -p ~/.claude
+
+for f in $CLAUDE_FILES; do
+  if [ ! -e .claude/$f ]; then
+    echo "Linking .claude/$f"
+    ln -s ~/$SETTINGS/claude/$f .claude/$f
+  else
+    echo "File .claude/$f already exists"
   fi
 done
