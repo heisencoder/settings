@@ -33,6 +33,13 @@ fi
 # tracked on the `baseline` branch.  Interactive bash settings (history,
 # prompt, aliases, vi mode) are in ~/.bashrc.
 
+# Keep a deep bash history.  ~/.bashrc sets these for interactive shells.  They
+# are exported here as well, so that every program in the session passes them
+# on.  Without them, a bash that skips ~/.bashrc (`bash --norc`, or `sh` where
+# sh is bash) truncates ~/.bash_history to 500 lines as soon as it starts.
+export HISTSIZE=1000000
+export HISTFILESIZE=2000000
+
 # Rust toolchain installed by rustup
 if [ -f "$HOME/.cargo/env" ]; then
     . "$HOME/.cargo/env"

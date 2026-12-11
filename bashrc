@@ -16,8 +16,11 @@ HISTCONTROL=ignoreboth
 shopt -s histappend
 
 # for setting history length see HISTSIZE and HISTFILESIZE in bash(1)
-HISTSIZE=1000
-HISTFILESIZE=2000
+# NOTE: These two values are edited here, in the stock section, on purpose.
+# Bash truncates the history file the moment HISTFILESIZE is assigned, so a
+# larger value set further down would come too late.
+HISTSIZE=1000000
+HISTFILESIZE=2000000
 
 # check the window size after each command and, if necessary,
 # update the values of LINES and COLUMNS.
@@ -120,14 +123,15 @@ fi
 # Start of Matt's customizations
 #
 # Everything above this line is the stock Ubuntu ~/.bashrc from /etc/skel, as
-# tracked on the `baseline` branch.  Leave it unmodified and override it below,
-# so that a new baseline merges in cleanly.
+# tracked on the `baseline` branch.  Apart from the history sizes, leave it
+# unmodified and override it below, so that a new baseline merges in cleanly.
 
 # --- History and shell options ---
 
-# Keep a much longer history than the defaults above
-HISTSIZE=1000000
-HISTFILESIZE=2000000
+# The history sizes are set near the top of this file.  Export them, so that a
+# bash started from here without this file (`bash --norc`, or `sh` where sh is
+# bash) doesn't truncate ~/.bash_history to its default of 500 lines.
+export HISTSIZE HISTFILESIZE
 
 # Enable directory expansion via ** operator
 shopt -s globstar

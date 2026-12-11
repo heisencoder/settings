@@ -96,3 +96,6 @@ In this way, new changes can more easily get included via a 3-way merge.
 
 `bashrc` and `profile` start with the unmodified file from `/etc/skel`, followed by a "Start of Matt's customizations" marker.
 Add changes below the marker instead of editing the stock part, so that the next baseline merges without conflicts.
+
+The one exception is `HISTSIZE` and `HISTFILESIZE` in `bashrc`, which are edited in the stock part.
+Bash truncates `~/.bash_history` the moment `HISTFILESIZE` is assigned, so the stock value of 2000 must never run.
