@@ -28,51 +28,12 @@ fi
 
 #============================================================================
 # Start of Matt's customizations
+#
+# Everything above this line is the stock Ubuntu ~/.profile from /etc/skel, as
+# tracked on the `baseline` branch.  Interactive bash settings (history,
+# prompt, aliases, vi mode) are in ~/.bashrc.
 
-# Change the window title of X terminals
-case ${TERM} in
-  xterm*|rxvt*|Eterm|aterm|kterm|gnome)
-    # Commenting out because it interferes with bashrc and doesn't seem to work.
-    #export PROMPT_COMMAND='echo -ne "\033]0;${HOSTNAME%%.*} as ${USER}:${PWD/$HOME/~}\007"'
-    ;;
-  screen*)
-    #export PROMPT_COMMAND='echo -ne "\033_${USER}@${HOSTNAME%%.*}:${PWD/$HOME/~}\033\\"'
-    # Change directories to the tmux directory
-    ;;
-esac
-
-# Save the last command into the history file
-PROMPT_COMMAND="history -a;$PROMPT_COMMAND"
-
-# Always append when saving history instead of overwriting the whole file.
-shopt -s histappend
-
-# run BASH in vi mode
-set -o vi
-
-if [ -n "$DISPLAY" ]; then
-  # Disable flow control (i.e., Ctrl-S and Ctrl-Q)
-  # Note: This causes startup issues.
-  # stty -ixon
-
-  # Disable the lower-power mode for the screensaver.  (It takes too long for the
-  # monitor to come out of lower-power mode, and I intend to manually turn the
-  # monitor off at night.)
-  xset -dpms
-
-  # Increase keyboard repeat rate to something reasonable
-  xset r rate 300 30
+# Rust toolchain installed by rustup
+if [ -f "$HOME/.cargo/env" ]; then
+    . "$HOME/.cargo/env"
 fi
-
-# Enable directory expansion via ** operator
-shopt -s globstar
-
-# These are also defined in .bashrc, but are here in case I run 'sh' or 'ksh'.
-# This is to avoid truncating the ~/.bash_history file with the default
-# HISTSIZE of about 500 lines.
-HISTCONTROL=ignoreboth
-HISTSIZE=1000000
-HISTFILESIZE=2000000
-
-# Indicate that we're done
-echo "Ran ~/.profile"
