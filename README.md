@@ -94,8 +94,15 @@ When upgrading the baseline environment (e.g., when upgrading to a new Ubuntu ve
 regenerate a new template file and check that into `baseline` and then merge that into `main`.
 In this way, new changes can more easily get included via a 3-way merge.
 
-`bashrc` and `profile` start with the unmodified file from `/etc/skel`, followed by a "Start of Matt's customizations" marker.
+`bashrc` and `profile` contain the unmodified file from `/etc/skel`, followed by a "Start of Matt's customizations" marker.
 Add changes below the marker instead of editing the stock part, so that the next baseline merges without conflicts.
 
-The one exception is `HISTSIZE` and `HISTFILESIZE` in `bashrc`, which are edited in the stock part.
-Bash truncates `~/.bash_history` the moment `HISTFILESIZE` is assigned, so the stock value of 2000 must never run.
+## Bash History
+
+The history is kept in `~/.bash_history_full` instead of the default `~/.bash_history`.
+Bash truncates its history file the moment `HISTFILESIZE` is assigned, and a bash that doesn't read `~/.bashrc`
+(`bash --norc`, or `sh` where `sh` is bash) uses the default of 500 lines.
+With a separate file, those shells and the stock `HISTFILESIZE=2000` can only truncate `~/.bash_history`, which is no longer used.
+
+The first shell to start with these settings copies the existing `~/.bash_history` to `~/.bash_history_full`.
+That copy is at the very top of `bashrc`, because it has to happen before the stock part runs.

@@ -1,3 +1,14 @@
+# Matt's addition: this must run before the stock ~/.bashrc below, which
+# truncates ~/.bash_history to 2000 lines.  The first time through, copy the
+# existing history to ~/.bash_history_full, which the customizations at the end
+# of this file use as HISTFILE.  The copy is linked into place, so that shells
+# starting at the same moment can't replace it with an already truncated copy.
+if [ ! -e ~/.bash_history_full ] && [ -s ~/.bash_history ]; then
+    cp -p ~/.bash_history ~/.bash_history_full.$$ &&
+        ln ~/.bash_history_full.$$ ~/.bash_history_full 2>/dev/null
+    rm -f ~/.bash_history_full.$$
+fi
+
 # ~/.bashrc: executed by bash(1) for non-login shells.
 # see /usr/share/doc/bash/examples/startup-files (in the package bash-doc)
 # for examples
@@ -16,11 +27,8 @@ HISTCONTROL=ignoreboth
 shopt -s histappend
 
 # for setting history length see HISTSIZE and HISTFILESIZE in bash(1)
-# NOTE: These two values are edited here, in the stock section, on purpose.
-# Bash truncates the history file the moment HISTFILESIZE is assigned, so a
-# larger value set further down would come too late.
-HISTSIZE=1000000
-HISTFILESIZE=2000000
+HISTSIZE=1000
+HISTFILESIZE=2000
 
 # check the window size after each command and, if necessary,
 # update the values of LINES and COLUMNS.
@@ -122,16 +130,29 @@ fi
 # ----------------------------------------------------------------------------
 # Start of Matt's customizations
 #
-# Everything above this line is the stock Ubuntu ~/.bashrc from /etc/skel, as
-# tracked on the `baseline` branch.  Apart from the history sizes, leave it
-# unmodified and override it below, so that a new baseline merges in cleanly.
+# Everything above this line, after the history copy at the very top, is the
+# stock Ubuntu ~/.bashrc from /etc/skel, as tracked on the `baseline` branch.
+# Leave it unmodified and override it below, so that a new baseline merges in
+# cleanly.
 
-# --- History and shell options ---
+# --- History ---
 
-# The history sizes are set near the top of this file.  Export them, so that a
-# bash started from here without this file (`bash --norc`, or `sh` where sh is
-# bash) doesn't truncate ~/.bash_history to its default of 500 lines.
-export HISTSIZE HISTFILESIZE
+# Keep a deep history in its own file, ~/.bash_history_full.
+#
+# Bash truncates $HISTFILE the moment HISTFILESIZE is assigned.  The stock
+# HISTFILESIZE=2000 above does that to the default ~/.bash_history at every
+# startup, and a bash that never reads this file (`bash --norc`, or `sh` where
+# sh is bash) cuts it to 500 lines.  Neither can reach a file that only this
+# section names, so set the sizes first and switch files last.  HISTFILE is
+# deliberately not exported.
+HISTSIZE=1000000
+HISTFILESIZE=2000000
+HISTFILE=~/.bash_history_full
+
+# Always append when saving history instead of overwriting the whole file
+shopt -s histappend
+
+# --- Shell options ---
 
 # Enable directory expansion via ** operator
 shopt -s globstar
